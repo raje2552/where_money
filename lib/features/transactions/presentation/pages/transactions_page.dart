@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../controllers/transactions_controller.dart';
+import '../widgets/transaction_card_widget.dart';
+import 'add_transaction_page.dart';
+
+class TransactionsPage extends GetView<TransactionsController> {
+  const TransactionsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isRtl = Get.locale?.languageCode == 'ar';
+
+    return Directionality(
+      textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('العمليات'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.notifications_outlined),
+              onPressed: () {},
+            ),
+          ],
+        ),
+        body: Obx(() {
+          if (controller.isLoading.value) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final items = controller.filteredTransactions;
+          final currSym = controller.activeCurrencySymbol.value;
+
+          return Column(
+            children: [
+              // Search Bar & Filter
+              Padding(
+                padding: const EdgeInsets.all(AppTheme.spaceMd),
+                child: Column(
+                  children: [
+                    TextField(
+                      onChanged: (val) => controller.updateSearchQuery(val),
+                      decoration: InputDecoration(
+                        hintText:
+                            'البحث برقم العملية، اسم العميل، أو البائع...',
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey.shade500,
+                        ),
+                        prefixIcon: const Icon(
+                          Icons.search,
+                          color: Colors.grey,
+                        ),
+                        suffixIcon: IconButton(
+                          icon: const Icon(
+                            Icons.tune,
+                            size: 18,
+                            color: AppTheme.secondaryTeal,
+                          ),
+                          onPressed: () {},
+                        ),
+                        filled: true,
+                        fillColor: theme.colorScheme.surfaceContainerLow,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 0,
+                          horizontal: AppTheme.spaceMd,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusMd,
+                          ),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.spaceSm),
+                    // Filter Chips
+                  ],
+                ),
+              ),
+
+              // Transactions List grouped by date
+              Expanded(
+                child: items.isEmpty
+                    ? const Center(child: Text('لا توجد عمليات'))
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppTheme.spaceMd,
+                        ),
+                        itemCount: items.length,
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          final showDateHeader =
+                              index == 0 ||
+                              items[index - 1].dateStr != item.dateStr;
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (showDateHeader) ...[
+                                if (index > 0)
+                                  const SizedBox(height: AppTheme.spaceMd),
+                                    Text(
+                                      item.dateStr,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                        color: AppTheme.primaryNavy,
+                                      ),
+                                    ),
+                                const SizedBox(height: AppTheme.spaceSm),
+                              ],
+                              TransactionCardWidget(
+                                item: item,
+                                currencySymbol: currSym,
+                              ),
+                              const SizedBox(height: AppTheme.spaceSm),
+                            ],
+                          );
+                        },
+                      ),
+              ),
+
+              // Footer info
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: AppTheme.spaceSm),
+                alignment: Alignment.center,
+                child: Text(
+                  'تم تحميل كافة عمليات الشهر الحالي بنجاح',
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
+                ),
+              ),
+            ],
+          );
+        }),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => Get.to(() => const AddTransactionPage()),
+          backgroundColor: AppTheme.secondaryTeal,
+          foregroundColor: Colors.white,
+          shape: const CircleBorder(),
+          child: const Icon(Icons.add, size: 28),
+        ),
+        bottomNavigationBar: const AppBottomNavBar(currentIndex: 1),
+      ),
+    );
+  }
+}
