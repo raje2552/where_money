@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
 import '../../../transactions/presentation/pages/add_transaction_page.dart';
 import '../../domain/entities/business_entity.dart';
+import '../widgets/filter_chip_sales.dart';
 
 class SalesLedgerPage extends StatefulWidget {
   final BusinessEntity? entity;
@@ -59,19 +60,11 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
   @override
   Widget build(BuildContext context) {
     final isRtl = Get.locale?.languageCode == 'ar';
-    final entityName = widget.entity?.name ?? 'شركة آفاق للمقاولات والتوريدات';
-
     return Directionality(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('دفتر المبيعات والمستخلصات', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              Text('$entityName • 8 مستخلصات نشطة', style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
-            ],
-          ),
+          title: const Text('دفتر المبيعات والمستخلصات', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           leading: IconButton(
             icon: const Icon(Icons.arrow_forward),
             onPressed: () => Get.back(),
@@ -105,14 +98,6 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                           SizedBox(width: 8),
                           Text('إجمالي دفتر المبيعات والمستخلصات', style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w500)),
                         ],
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppTheme.secondaryTeal.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        ),
-                        child: const Text('8 مستخلصات', style: TextStyle(color: AppTheme.secondaryTeal, fontSize: 10, fontWeight: FontWeight.bold)),
                       ),
                     ],
                   ),
@@ -168,18 +153,38 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Filter Chips Row
+            // Filter Chips Row using FilterChipSales Custom Widget
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  _buildFilterChip(0, 'الكل (8)'),
+                  FilterChipSales(
+                    index: 0,
+                    label: 'الكل (8)',
+                    isSelected: _selectedFilter == 0,
+                    onTap: () => setState(() => _selectedFilter = 0),
+                  ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  _buildFilterChip(1, 'المستخلصات الجارية'),
+                  FilterChipSales(
+                    index: 1,
+                    label: 'المستخلصات الجارية',
+                    isSelected: _selectedFilter == 1,
+                    onTap: () => setState(() => _selectedFilter = 1),
+                  ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  _buildFilterChip(2, 'المعتمدة'),
+                  FilterChipSales(
+                    index: 2,
+                    label: 'المعتمدة',
+                    isSelected: _selectedFilter == 2,
+                    onTap: () => setState(() => _selectedFilter = 2),
+                  ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  _buildFilterChip(3, 'المحصلة'),
+                  FilterChipSales(
+                    index: 3,
+                    label: 'المحصلة',
+                    isSelected: _selectedFilter == 3,
+                    onTap: () => setState(() => _selectedFilter = 3),
+                  ),
                 ],
               ),
             ),
@@ -296,28 +301,6 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
           ],
         ),
         bottomNavigationBar: const AppBottomNavBar(currentIndex: 0),
-      ),
-    );
-  }
-
-  Widget _buildFilterChip(int index, String label) {
-    final isSelected = _selectedFilter == index;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedFilter = index),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryNavy : Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? Colors.white : Colors.grey.shade800,
-            fontSize: 12,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
       ),
     );
   }
