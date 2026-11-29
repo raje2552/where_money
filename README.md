@@ -1,7 +1,5 @@
-# where_money
-
-A new Flutter project.
-
+## where_money
+# this is the project consider on app mobile for track money for personal or campenies 
 ## Getting Started
 
 This project is a starting point for a Flutter application.
