@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
 import '../../../transactions/presentation/pages/add_transaction_page.dart';
 import '../../domain/entities/business_entity.dart';
+import '../../domain/entities/supplier_invoice.dart';
 import '../widgets/filter_chip_sales.dart';
 
 class PurchasesLedgerPage extends StatefulWidget {
@@ -18,43 +19,43 @@ class PurchasesLedgerPage extends StatefulWidget {
 class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
   int _selectedFilter = 0; // 0: الكل, 1: التوريد الآجلة, 2: المدفوعة, 3: المعلقة
 
-  final List<Map<String, dynamic>> _mockSupplierInvoices = const [
-    {
-      'title': 'توريد حديد تسليح سابك (قيد #412)',
-      'party': 'مؤسسة الفنار للتجارة والتوزيع',
-      'date': 'أمس — 03:45 م',
-      'amount': 18400.00,
-      'status': 'مستحق خلال أسبوع',
-      'statusColor': AppTheme.errorCrimson,
-      'invoiceNo': 'SUP-88210',
-    },
-    {
-      'title': 'شراء مواد بناء ومواد أسمنتية',
-      'party': 'شركة مواد التشييد السعودية',
-      'date': '18 فبراير 2025',
-      'amount': 21350.00,
-      'status': 'مستحق قريب',
-      'statusColor': Colors.amber,
-      'invoiceNo': 'SUP-88211',
-    },
-    {
-      'title': 'توريد ألبان وعصائر طازجة (دفعة أسبوعية)',
-      'party': 'مؤسسة المراعي للتوزيع',
-      'date': '15 فبراير 2025',
-      'amount': 2350.00,
-      'status': 'مستحق خلال 14 يوماً',
-      'statusColor': Colors.amber,
-      'invoiceNo': 'SUP-88212',
-    },
-    {
-      'title': 'شراء مضخة خرسانة مستعملة (أصل رأسمالي)',
-      'party': 'شركة المعدات الثقيلة',
-      'date': '10 فبراير 2025',
-      'amount': 26000.00,
-      'status': 'مدفوع بشيك',
-      'statusColor': AppTheme.successForest,
-      'invoiceNo': 'SUP-88213',
-    },
+  final List<SupplierInvoice> _mockSupplierInvoices = const [
+    SupplierInvoice(
+      title: 'توريد حديد تسليح سابك (قيد #412)',
+      party: 'مؤسسة الفنار للتجارة والتوزيع',
+      date: 'أمس — 03:45 م',
+      amount: 18400.00,
+      status: 'مستحق خلال أسبوع',
+      statusColor: AppTheme.errorCrimson,
+      invoiceNo: 'SUP-88210',
+    ),
+    SupplierInvoice(
+      title: 'شراء مواد بناء ومواد أسمنتية',
+      party: 'شركة مواد التشييد السعودية',
+      date: '18 فبراير 2025',
+      amount: 21350.00,
+      status: 'مستحق قريب',
+      statusColor: Colors.amber,
+      invoiceNo: 'SUP-88211',
+    ),
+    SupplierInvoice(
+      title: 'توريد ألبان وعصائر طازجة (دفعة أسبوعية)',
+      party: 'مؤسسة المراعي للتوزيع',
+      date: '15 فبراير 2025',
+      amount: 2350.00,
+      status: 'مستحق خلال 14 يوماً',
+      statusColor: Colors.amber,
+      invoiceNo: 'SUP-88212',
+    ),
+    SupplierInvoice(
+      title: 'شراء مضخة خرسانة مستعملة (أصل رأسمالي)',
+      party: 'شركة المعدات الثقيلة',
+      date: '10 فبراير 2025',
+      amount: 26000.00,
+      status: 'مدفوع بشيك',
+      statusColor: AppTheme.successForest,
+      invoiceNo: 'SUP-88213',
+    ),
   ];
 
   @override
@@ -221,9 +222,8 @@ class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
             ),
             const SizedBox(height: AppTheme.spaceMd),
 
-            // Invoices List
+            // Invoices List using SupplierInvoice Entity
             ..._mockSupplierInvoices.map((invoice) {
-              final statusColor = invoice['statusColor'] as Color;
               return Card(
                 margin: const EdgeInsets.only(bottom: AppTheme.spaceSm),
                 child: Padding(
@@ -234,10 +234,10 @@ class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: statusColor.withValues(alpha: 0.12),
+                          color: invoice.statusColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(AppTheme.radiusSm),
                         ),
-                        child: Icon(Icons.local_shipping_outlined, color: statusColor, size: 22),
+                        child: Icon(Icons.local_shipping_outlined, color: invoice.statusColor, size: 22),
                       ),
                       const SizedBox(width: AppTheme.spaceMd),
                       Expanded(
@@ -249,7 +249,7 @@ class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    invoice['title'],
+                                    invoice.title,
                                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -257,7 +257,7 @@ class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '-${(invoice['amount'] as double).toStringAsFixed(2)} ر.س',
+                                  '-${invoice.amount.toStringAsFixed(2)} ر.س',
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.errorCrimson),
                                 ),
                               ],
@@ -266,14 +266,14 @@ class _PurchasesLedgerPageState extends State<PurchasesLedgerPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('${invoice['party']} • ${invoice['date']}', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                                Text('${invoice.party} • ${invoice.date}', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: statusColor.withValues(alpha: 0.15),
+                                    color: invoice.statusColor.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
-                                  child: Text(invoice['status'], style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
+                                  child: Text(invoice.status, style: TextStyle(color: invoice.statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ),
