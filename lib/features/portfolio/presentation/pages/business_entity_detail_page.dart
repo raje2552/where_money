@@ -8,6 +8,7 @@ import '../../../transactions/presentation/pages/transactions_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../widgets/accounting_ledger_tile.dart';
 import '../widgets/journal_entry_row.dart';
+import 'purchases_ledger_page.dart';
 import 'sales_ledger_page.dart';
 
 class BusinessEntityDetailPage extends StatelessWidget {
@@ -244,6 +245,9 @@ class BusinessEntityDetailPage extends StatelessWidget {
                       icon: Icons.local_shipping_outlined,
                       title: 'دفتر المشتريات والموردين',
                       isRed: true,
+                      onTap: () {
+                        Get.to(() => PurchasesLedgerPage(entity: entity));
+                      },
                     ),
                     const Divider(height: 20),
                     AccountingLedgerTile(
