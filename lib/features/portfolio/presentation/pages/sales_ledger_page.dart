@@ -4,6 +4,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
 import '../../../transactions/presentation/pages/add_transaction_page.dart';
 import '../../domain/entities/business_entity.dart';
+import '../../domain/entities/sales_invoice.dart';
 import '../widgets/filter_chip_sales.dart';
 
 class SalesLedgerPage extends StatefulWidget {
@@ -18,43 +19,39 @@ class SalesLedgerPage extends StatefulWidget {
 class _SalesLedgerPageState extends State<SalesLedgerPage> {
   int _selectedFilter = 0; // 0: الكل, 1: الجارية, 2: المعتمدة, 3: المحصّلة
 
-  final List<Map<String, dynamic>> _mockSalesInvoices = const [
-    {
-      'title': 'مستخلص مشروع برج الياسمين (دفعة 3)',
-      'party': 'شركة التعمير القابضة',
-      'date': 'اليوم — 11:20 ص',
-      'amount': 48500.00,
-      'status': 'مقبوض',
-      'statusColor': AppTheme.successForest,
-      'invoiceNo': 'INV-99218',
-    },
-    {
-      'title': 'مستخلص مشروع مستشفى الحياة (دفعة 1)',
-      'party': 'وزارة الصحة / المقاول الرئيسي',
-      'date': 'أمس — 03:45 م',
-      'amount': 26625.00,
-      'status': 'تحت المتابعة',
-      'statusColor': Colors.amber,
-      'invoiceNo': 'INV-99219',
-    },
-    {
-      'title': 'توريد خرسانة جاهزة - حي الياسمين',
-      'party': 'مؤسسة الأفق للتجارة',
-      'date': '24 فبراير 2025',
-      'amount': 18200.00,
-      'status': 'مكتمل',
-      'statusColor': AppTheme.secondaryTeal,
-      'invoiceNo': 'INV-99220',
-    },
-    {
-      'title': 'عقد صيانة تشغيلية سنوي',
-      'party': 'مجموعة السريع التجارية',
-      'date': '20 فبراير 2025',
-      'amount': 18500.00,
-      'status': 'مكتمل',
-      'statusColor': AppTheme.secondaryTeal,
-      'invoiceNo': 'INV-99221',
-    },
+  final List<SalesInvoice> _mockSalesInvoices = const [
+    SalesInvoice(
+      title: 'مستخلص مشروع برج الياسمين (دفعة 3)',
+      party: 'شركة التعمير القابضة',
+      date: 'اليوم — 11:20 ص',
+      amount: 48500.00,
+      statusColor: AppTheme.successForest,
+      invoiceNo: 'INV-99218',
+    ),
+    SalesInvoice(
+      title: 'مستخلص مشروع مستشفى الحياة (دفعة 1)',
+      party: 'وزارة الصحة / المقاول الرئيسي',
+      date: 'أمس — 03:45 م',
+      amount: 26625.00,
+      statusColor: Colors.amber,
+      invoiceNo: 'INV-99219',
+    ),
+    SalesInvoice(
+      title: 'توريد خرسانة جاهزة - حي الياسمين',
+      party: 'مؤسسة الأفق للتجارة',
+      date: '24 فبراير 2025',
+      amount: 18200.00,
+      statusColor: AppTheme.secondaryTeal,
+      invoiceNo: 'INV-99220',
+    ),
+    SalesInvoice(
+      title: 'عقد صيانة تشغيلية سنوي',
+      party: 'مجموعة السريع التجارية',
+      date: '20 فبراير 2025',
+      amount: 18500.00,
+      statusColor: AppTheme.secondaryTeal,
+      invoiceNo: 'INV-99221',
+    ),
   ];
 
   @override
@@ -64,7 +61,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('دفتر المبيعات والمستخلصات', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          title: const Text('دفتر المبيعات', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           leading: IconButton(
             icon: const Icon(Icons.arrow_forward),
             onPressed: () => Get.back(),
@@ -96,7 +93,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                         children: [
                           Icon(Icons.description_outlined, color: AppTheme.secondaryTeal, size: 20),
                           SizedBox(width: 8),
-                          Text('إجمالي دفتر المبيعات والمستخلصات', style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w500)),
+                          Text('إجمالي دفتر المبيعات', style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w500)),
                         ],
                       ),
                     ],
@@ -205,9 +202,8 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             ),
             const SizedBox(height: AppTheme.spaceMd),
 
-            // Invoices List
+            // Invoices List using SalesInvoice Entity
             ..._mockSalesInvoices.map((invoice) {
-              final statusColor = invoice['statusColor'] as Color;
               return Card(
                 margin: const EdgeInsets.only(bottom: AppTheme.spaceSm),
                 child: Padding(
@@ -218,10 +214,10 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: statusColor.withValues(alpha: 0.12),
+                          color: invoice.statusColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(AppTheme.radiusSm),
                         ),
-                        child: Icon(Icons.description_outlined, color: statusColor, size: 22),
+                        child: Icon(Icons.description_outlined, color: invoice.statusColor, size: 22),
                       ),
                       const SizedBox(width: AppTheme.spaceMd),
                       Expanded(
@@ -233,7 +229,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    invoice['title'],
+                                    invoice.title,
                                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -241,7 +237,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '+${(invoice['amount'] as double).toStringAsFixed(2)} ر.س',
+                                  '+${invoice.amount.toStringAsFixed(2)} ر.س',
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.primaryNavy),
                                 ),
                               ],
@@ -250,15 +246,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('${invoice['party']} • ${invoice['date']}', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: statusColor.withValues(alpha: 0.15),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: Text(invoice['status'], style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
-                                ),
+                                Text('${invoice.party} • ${invoice.date}', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                               ],
                             ),
                           ],
@@ -283,12 +271,12 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
               ),
               icon: const Icon(Icons.add_circle_outline),
-              label: const Text('إصدار مستخلص / فاتورة مبيعات جديدة', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: const Text('فاتورة مبيعات جديدة', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: AppTheme.spaceSm),
             OutlinedButton.icon(
               onPressed: () {
-                Get.snackbar('تصدير', 'تم تصدير دفتر المبيعات والمستخلصات بصيغة PDF بنجاح');
+                Get.snackbar('تصدير', 'تم تصدير دفتر المبيعات بصيغة PDF بنجاح');
               },
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(44),

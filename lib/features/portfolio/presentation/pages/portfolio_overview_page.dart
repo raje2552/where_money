@@ -415,53 +415,6 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
                   },
                 );
               }),
-
-              // Governance Section
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTheme.spaceMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.swap_horiz, color: AppTheme.secondaryTeal),
-                          const SizedBox(width: AppTheme.spaceSm),
-                          Text('governance_section'.tr, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                        ],
-                      ),
-                      const SizedBox(height: AppTheme.spaceMd),
-                      Container(
-                        padding: const EdgeInsets.all(AppTheme.spaceMd),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(Icons.shield_outlined, color: AppTheme.secondaryTeal, size: 20),
-                            const SizedBox(width: AppTheme.spaceSm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('strict_isolation'.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                                  const SizedBox(height: AppTheme.spaceXs),
-                                  const Text(
-                                    'تتم المناقلات النقدية كـ "قيد تمويل داخلي بين ذمم شقيقة" معزولة ضريبياً لمنع احتساب مبيعات وهمية أو خلط الالتزامات بين السجلات.',
-                                    style: TextStyle(fontSize: 11, color: Colors.grey),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
               const SizedBox(height: AppTheme.spaceLg),
             ],
           );
