@@ -14,7 +14,6 @@ class SoldItemCard extends StatelessWidget {
     final qty = item['qty'] ?? 1;
     final unitPrice = (item['unitPrice'] as num?)?.toDouble() ?? 0.0;
     final total = (item['total'] as num?)?.toDouble() ?? 0.0;
-    final profit = (item['profit'] as num?)?.toDouble() ?? 0.0;
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppTheme.spaceSm),
