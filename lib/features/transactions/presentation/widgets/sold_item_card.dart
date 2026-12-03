@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_theme.dart';
 
 class SoldItemCard extends StatelessWidget {
@@ -31,19 +32,17 @@ class SoldItemCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   name,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                '${total.toStringAsFixed(2)} ر.س',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-              ),
             ],
           ),
-          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -51,9 +50,15 @@ class SoldItemCard extends StatelessWidget {
                 '$qty وحدة × ${unitPrice.toStringAsFixed(2)} ر.س',
                 style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
               ),
-              Text(
-                'ربح الصنف: +${profit.toStringAsFixed(2)} ر.س',
-                style: const TextStyle(color: AppTheme.successForest, fontSize: 11),
+              Expanded(
+                child: Text(
+                  '${total.toStringAsFixed(2)} ر.س',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                  textAlign: TextAlign.end,
+                ),
               ),
             ],
           ),

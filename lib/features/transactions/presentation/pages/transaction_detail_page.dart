@@ -366,14 +366,9 @@ class TransactionDetailPage extends StatelessWidget {
                       return SoldItemCard(item: item);
                     }),
                     const Divider(height: 24),
-                    SummaryRowWidget(
-                      label: 'المجموع الفرعي (قبل الضريبة)',
-                      value: '${transaction.subtotal.toStringAsFixed(2)} ر.س',
-                      isBold: false,
-                    ),
                     const SizedBox(height: 8),
                     SummaryRowWidget(
-                      label: 'الإجمالي النهائي المستلم',
+                      label: 'الفاتورة النهائي ',
                       value: '${transaction.amount.toStringAsFixed(2)} ر.س',
                       isBold: true,
                     ),
