@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/services/preferences_service.dart';
 import '../../../../core/usecase/usecase.dart';
 import '../../../../core/utils/currency_converter.dart';
+import '../../../portfolio/presentation/controllers/portfolio_controller.dart';
+import '../../../transactions/presentation/controllers/transactions_controller.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/entities/user_profile.dart';
 import '../../domain/usecases/get_app_settings.dart';
@@ -95,6 +97,17 @@ class SettingsController extends GetxController {
       appSettings.value = updated;
       updateAppSettingsUseCase(updated);
       await PreferencesService.setCurrencyCode(code);
+
+      // Trigger instant currency update on PortfolioController if registered
+      if (Get.isRegistered<PortfolioController>()) {
+        Get.find<PortfolioController>().fetchPortfolioData();
+      }
+
+      // Trigger instant currency update on TransactionsController if registered
+      if (Get.isRegistered<TransactionsController>()) {
+        Get.find<TransactionsController>().loadTransactions();
+      }
+
       Get.snackbar('primary_system_currency'.tr, '$code ($symbol)');
     }
   }
