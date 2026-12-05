@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../customers/presentation/pages/add_customer_page.dart';
 import '../../domain/entities/transaction_item.dart';
 import '../controllers/transactions_controller.dart';
+import '../widgets/classification_chip_widget.dart';
+import '../widgets/operation_type_tab_widget.dart';
+import '../widgets/payment_account_card_widget.dart';
+import '../widgets/quick_add_amount_button.dart';
 
 class AddTransactionPage extends StatefulWidget {
   const AddTransactionPage({super.key});
@@ -140,7 +145,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
         body: ListView(
           padding: const EdgeInsets.all(AppTheme.spaceMd),
           children: [
-            // Operation Type Tabs
+            // Operation Type Tabs using OperationTypeTabWidget Custom Widget
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -149,16 +154,44 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
               ),
               child: Row(
                 children: [
-                  _buildTypeTab(0, 'قبض / بيع', Icons.arrow_downward, AppTheme.successForest),
-                  _buildTypeTab(1, 'مصروف', Icons.arrow_upward, AppTheme.errorCrimson),
-                  _buildTypeTab(2, 'شراء مخزون', Icons.inventory, Colors.amber.shade800),
-                  _buildTypeTab(3, 'مناقلة', Icons.swap_horiz, AppTheme.secondaryTeal),
+                  OperationTypeTabWidget(
+                    index: 0,
+                    label: 'قبض / بيع',
+                    icon: Icons.arrow_downward,
+                    color: AppTheme.successForest,
+                    isSelected: _selectedTypeTab == 0,
+                    onTap: () => setState(() => _selectedTypeTab = 0),
+                  ),
+                  OperationTypeTabWidget(
+                    index: 1,
+                    label: 'مصروف',
+                    icon: Icons.arrow_upward,
+                    color: AppTheme.errorCrimson,
+                    isSelected: _selectedTypeTab == 1,
+                    onTap: () => setState(() => _selectedTypeTab = 1),
+                  ),
+                  OperationTypeTabWidget(
+                    index: 2,
+                    label: 'شراء مخزون',
+                    icon: Icons.inventory,
+                    color: Colors.amber.shade800,
+                    isSelected: _selectedTypeTab == 2,
+                    onTap: () => setState(() => _selectedTypeTab = 2),
+                  ),
+                  OperationTypeTabWidget(
+                    index: 3,
+                    label: 'مناقلة',
+                    icon: Icons.swap_horiz,
+                    color: AppTheme.secondaryTeal,
+                    isSelected: _selectedTypeTab == 3,
+                    onTap: () => setState(() => _selectedTypeTab = 3),
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Amount Entry Card
+            // Amount Entry Card using QuickAddAmountButton Custom Widget
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
@@ -196,15 +229,15 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                     const SizedBox(height: 4),
                     const Text('ألف ومئتان وخمسون ريال سعودي فقط', style: TextStyle(color: Colors.grey, fontSize: 11)),
                     const SizedBox(height: AppTheme.spaceMd),
-                    // Quick Add Amount Buttons
+                    // Quick Add Amount Buttons using QuickAddAmountButton
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        _buildQuickAddButton('+50 ر.س', () => _addAmount(50)),
+                        QuickAddAmountButton(label: '+50 ر.س', onTap: () => _addAmount(50)),
                         const SizedBox(width: AppTheme.spaceSm),
-                        _buildQuickAddButton('+100 ر.س', () => _addAmount(100)),
+                        QuickAddAmountButton(label: '+100 ر.س', onTap: () => _addAmount(100)),
                         const SizedBox(width: AppTheme.spaceSm),
-                        _buildQuickAddButton('+500 ر.س', () => _addAmount(500)),
+                        QuickAddAmountButton(label: '+500 ر.س', onTap: () => _addAmount(500)),
                       ],
                     ),
                     const SizedBox(height: AppTheme.spaceSm),
@@ -230,7 +263,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Target Entity & Payment Account Selector Card
+            // Target Entity & Payment Account Selector Card using PaymentAccountCardWidget Custom Widget
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
@@ -282,10 +315,38 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                       crossAxisSpacing: AppTheme.spaceSm,
                       mainAxisSpacing: AppTheme.spaceSm,
                       children: [
-                        _buildAccountCard(0, 'بنك الراجحي التجاري', 'جاري (..9402)', Icons.account_balance),
-                        _buildAccountCard(1, 'صندوق الكاشير', 'الفرع الرئيسي', Icons.point_of_sale),
-                        _buildAccountCard(2, 'شبكة مدى (POS)', 'تسوية فورية', Icons.credit_card),
-                        _buildAccountCard(3, 'آجل / ذمم مدينة', 'مستحق لاحقاً', Icons.history),
+                        PaymentAccountCardWidget(
+                          index: 0,
+                          title: 'بنك الراجحي التجاري',
+                          subtitle: 'جاري (..9402)',
+                          icon: Icons.account_balance,
+                          isSelected: _selectedPaymentAccount == 0,
+                          onTap: () => setState(() => _selectedPaymentAccount = 0),
+                        ),
+                        PaymentAccountCardWidget(
+                          index: 1,
+                          title: 'صندوق الكاشير',
+                          subtitle: 'الفرع الرئيسي',
+                          icon: Icons.point_of_sale,
+                          isSelected: _selectedPaymentAccount == 1,
+                          onTap: () => setState(() => _selectedPaymentAccount = 1),
+                        ),
+                        PaymentAccountCardWidget(
+                          index: 2,
+                          title: 'شبكة مدى (POS)',
+                          subtitle: 'تسوية فورية',
+                          icon: Icons.credit_card,
+                          isSelected: _selectedPaymentAccount == 2,
+                          onTap: () => setState(() => _selectedPaymentAccount = 2),
+                        ),
+                        PaymentAccountCardWidget(
+                          index: 3,
+                          title: 'آجل / ذمم مدينة',
+                          subtitle: 'مستحق لاحقاً',
+                          icon: Icons.history,
+                          isSelected: _selectedPaymentAccount == 3,
+                          onTap: () => setState(() => _selectedPaymentAccount = 3),
+                        ),
                       ],
                     ),
                   ],
@@ -294,7 +355,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Customer / Party & Classification Card
+            // Customer / Party & Classification Card using ClassificationChipWidget Custom Widget
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
@@ -306,7 +367,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                       children: [
                         Text('الطرف الآخر (العميل):', style: TextStyle(color: Colors.grey.shade700, fontSize: 12, fontWeight: FontWeight.bold)),
                         TextButton.icon(
-                          onPressed: () {},
+                          onPressed: () => Get.to(() => const AddCustomerPage()),
                           icon: const Icon(Icons.person_add, size: 16, color: AppTheme.secondaryTeal),
                           label: const Text('+ عميل جديد', style: TextStyle(color: AppTheme.secondaryTeal, fontSize: 12, fontWeight: FontWeight.bold)),
                         ),
@@ -348,13 +409,33 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
-                          _buildClassificationChip(0, 'مبيعات منتجات'),
+                          ClassificationChipWidget(
+                            index: 0,
+                            label: 'مبيعات منتجات',
+                            isSelected: _selectedClassification == 0,
+                            onTap: () => setState(() => _selectedClassification = 0),
+                          ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          _buildClassificationChip(1, 'دفعة مستخلص'),
+                          ClassificationChipWidget(
+                            index: 1,
+                            label: 'دفعة مستخلص',
+                            isSelected: _selectedClassification == 1,
+                            onTap: () => setState(() => _selectedClassification = 1),
+                          ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          _buildClassificationChip(2, 'استشارات وخدمات'),
+                          ClassificationChipWidget(
+                            index: 2,
+                            label: 'استشارات وخدمات',
+                            isSelected: _selectedClassification == 2,
+                            onTap: () => setState(() => _selectedClassification = 2),
+                          ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          _buildClassificationChip(3, 'أخرى'),
+                          ClassificationChipWidget(
+                            index: 3,
+                            label: 'أخرى',
+                            isSelected: _selectedClassification == 3,
+                            onTap: () => setState(() => _selectedClassification = 3),
+                          ),
                         ],
                       ),
                     ),
@@ -594,103 +675,6 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             ),
             const SizedBox(height: 20),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTypeTab(int index, String label, IconData icon, Color color) {
-    final isSelected = _selectedTypeTab == index;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => setState(() => _selectedTypeTab = index),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isSelected ? (index == 0 ? AppTheme.secondaryTeal : AppTheme.primaryNavy) : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 14, color: isSelected ? Colors.white : color),
-              const SizedBox(width: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : Colors.grey.shade800,
-                  fontSize: 11,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildQuickAddButton(String label, VoidCallback onTap) {
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        minimumSize: Size.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      child: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
-    );
-  }
-
-  Widget _buildAccountCard(int index, String title, String subtitle, IconData icon) {
-    final isSelected = _selectedPaymentAccount == index;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedPaymentAccount = index),
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: isSelected ? AppTheme.secondaryTeal.withValues(alpha: 0.12) : Theme.of(context).colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-          border: Border.all(color: isSelected ? AppTheme.secondaryTeal : Colors.transparent, width: 1.5),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: isSelected ? AppTheme.secondaryTeal : Colors.grey, size: 20),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: isSelected ? AppTheme.primaryNavy : Colors.black), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  Text(subtitle, style: const TextStyle(fontSize: 9, color: Colors.grey), maxLines: 1, overflow: TextOverflow.ellipsis),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildClassificationChip(int index, String label) {
-    final isSelected = _selectedClassification == index;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedClassification = index),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryNavy : Theme.of(context).colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? Colors.white : Colors.grey.shade800,
-            fontSize: 11,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-          ),
         ),
       ),
     );
