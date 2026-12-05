@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../features/customers/presentation/bindings/customers_binding.dart';
+import '../../features/customers/presentation/pages/customers_page.dart';
 import '../../features/portfolio/presentation/bindings/portfolio_binding.dart';
 import '../../features/portfolio/presentation/pages/portfolio_overview_page.dart';
 import '../../features/settings/presentation/bindings/settings_binding.dart';
@@ -26,6 +28,8 @@ class AppBottomNavBar extends StatelessWidget {
           Get.offAll(() => const PortfolioOverviewPage(), binding: PortfolioBinding());
         } else if (index == 1) {
           Get.offAll(() => const TransactionsPage(), binding: TransactionsBinding());
+        } else if (index == 2) {
+          Get.offAll(() => const CustomersPage(), binding: CustomersBinding());
         } else if (index == 3) {
           Get.offAll(() => const SettingsPage(), binding: SettingsBinding());
         }

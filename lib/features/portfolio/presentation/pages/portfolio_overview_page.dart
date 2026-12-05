@@ -20,7 +20,7 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: Text('portfolio_overview'.tr,),
+          title: Text('portfolio_overview'.tr),
           leading: IconButton(
             icon: const Icon(Icons.arrow_forward),
             onPressed: () => Get.back(),
@@ -73,11 +73,25 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
               ),
               const SizedBox(height: AppTheme.spaceLg),
 
-              // Consolidated Performance Hero Card
+              // Consolidated Performance Hero Card with Rich Theme Gradient
               Container(
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryNavy,
+                  gradient: const LinearGradient(
+                    colors: [
+                      AppTheme.primaryNavy,
+                      Color(0xFF1E3A66),
+                    ],
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                  ),
                   borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.primaryNavy.withValues(alpha: 0.25),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
                 child: Column(
