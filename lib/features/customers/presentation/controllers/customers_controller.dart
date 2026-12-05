@@ -18,7 +18,7 @@ class CustomersController extends GetxController {
   var filteredCustomers = <Customer>[].obs;
   
   var searchQuery = ''.obs;
-  var selectedFilterTab = 0.obs; // 0: الكل, 1: عليهم مستحقات, 2: سديدون, 3: كبار العملاء
+  var selectedFilterTab = 0.obs;
 
   @override
   void onInit() {
@@ -52,7 +52,6 @@ class CustomersController extends GetxController {
   void filterCustomers() {
     var list = customers.toList();
 
-
     // Search query filter
     if (searchQuery.value.trim().isNotEmpty) {
       final q = searchQuery.value.trim().toLowerCase();
@@ -65,13 +64,20 @@ class CustomersController extends GetxController {
   }
 
   void addNewCustomer(Customer newCustomer) async {
+    customers.insert(0, newCustomer);
+    filterCustomers();
     final result = await addCustomerUseCase(newCustomer);
     result.fold(
       (failure) => Get.snackbar('خطأ', failure.message),
       (_) {
-        loadCustomers();
-        Get.snackbar('نجاح', 'تمت إضافة العميل بنجاح');
+        // Saved successfully
       },
     );
+  }
+
+  void deleteCustomer(String customerId) {
+    customers.removeWhere((c) => c.id == customerId);
+    filterCustomers();
+    Get.snackbar('حذف عميل', 'تمت عملية الحذف بنجاح');
   }
 }

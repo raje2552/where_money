@@ -6,6 +6,7 @@ import '../../../../core/widgets/currency_selector_pill.dart';
 import '../../../portfolio/presentation/widgets/filter_chip_sales.dart';
 import '../controllers/customers_controller.dart';
 import '../widgets/customer_card_widget.dart';
+import 'add_customer_page.dart';
 
 class CustomersPage extends GetView<CustomersController> {
   const CustomersPage({super.key});
@@ -20,9 +21,9 @@ class CustomersPage extends GetView<CustomersController> {
       child: Scaffold(
         appBar: AppBar(
           title: const Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('إدارة العملاء', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold) , textAlign: TextAlign.end,),
+              Text('إدارة العملاء', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
@@ -43,7 +44,6 @@ class CustomersPage extends GetView<CustomersController> {
 
           final customersList = controller.filteredCustomers;
           const currSym = 'ر.س';
-
 
           return Column(
             children: [
@@ -161,9 +161,7 @@ class CustomersPage extends GetView<CustomersController> {
           );
         }),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () {
-            Get.snackbar('إضافة عميل', 'جاري فتح شاشة تسجيل عميل جديد');
-          },
+          onPressed: () => Get.to(() => const AddCustomerPage()),
           backgroundColor: AppTheme.secondaryTeal,
           foregroundColor: Colors.white,
           icon: const Icon(Icons.person_add),

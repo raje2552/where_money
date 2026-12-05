@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/launcher_helper.dart';
 import '../../domain/entities/customer.dart';
+import '../controllers/customers_controller.dart';
 
 class CustomerCardWidget extends StatelessWidget {
   final Customer customer;
@@ -83,6 +84,38 @@ class CustomerCardWidget extends StatelessWidget {
                                   padding: EdgeInsets.all(4.0),
                                   child: Icon(
                                     Icons.chat, size: 18, color: AppTheme.successForest,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              InkWell(
+                                onTap: () {
+                                  Get.defaultDialog(
+                                    title: 'حذف العميل',
+                                    content: Padding(
+                                      padding: const EdgeInsets.all(12.0),
+                                      child: Text(
+                                        'هل أنت متأكد من حذف العميل "${customer.name}" من القائمة؟',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(fontSize: 13),
+                                      ),
+                                    ),
+                                    textConfirm: 'تأكيد الحذف',
+                                    textCancel: 'إلغاء',
+                                    confirmTextColor: Colors.white,
+                                    buttonColor: AppTheme.errorCrimson,
+                                    onConfirm: () {
+                                      Get.back();
+                                      if (Get.isRegistered<CustomersController>()) {
+                                        Get.find<CustomersController>().deleteCustomer(customer.id);
+                                      }
+                                    },
+                                  );
+                                },
+                                child: const Padding(
+                                  padding: EdgeInsets.all(4.0),
+                                  child: Icon(
+                                    Icons.delete, size: 18, color: Colors.redAccent,
                                   ),
                                 ),
                               ),
