@@ -57,37 +57,13 @@ class TransactionDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '${transaction.dateStr} • ${transaction.timeStr}',
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          '${transaction.transactionNo}#',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 10,
-                            fontFamily: 'Inter',
-                          ),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    '${transaction.dateStr} • ${transaction.timeStr}',
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                    ),
                   ),
-                  const SizedBox(height: AppTheme.spaceMd),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
@@ -108,7 +84,6 @@ class TransactionDetailPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: AppTheme.spaceMd),
                 ],
               ),
             ),
@@ -148,11 +123,16 @@ class TransactionDetailPage extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                transaction.customerPhone,
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 12,
+                              Directionality(
+                                textDirection: isRtl
+                                    ? TextDirection.ltr
+                                    : TextDirection.rtl,
+                                child: Text(
+                                  transaction.customerPhone,
+                                  style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 12,
+                                  ),
                                 ),
                               ),
                             ],
@@ -354,65 +334,6 @@ class TransactionDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // ZATCA E-Invoicing Card
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppTheme.spaceMd),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryNavy.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                      ),
-                      child: const Icon(
-                        Icons.qr_code_2,
-                        color: AppTheme.primaryNavy,
-                        size: 36,
-                      ),
-                    ),
-                    const SizedBox(width: AppTheme.spaceMd),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(
-                                Icons.verified,
-                                color: AppTheme.successForest,
-                                size: 14,
-                              ),
-                              SizedBox(width: 4),
-                              Text(
-                                'فوترة إلكترونية معتمدة',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'مطابقة لااشتراطات هيئة الزكاة والضريبة والجمارك (ZATCA Phase 2). الرمز مشفر رقمياً وموثق بالسجل السحابي.',
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: 10,
-                              height: 1.3,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: AppTheme.spaceLg),
-
             // Bottom Action Buttons
             ElevatedButton.icon(
               onPressed: () {
@@ -436,29 +357,6 @@ class TransactionDetailPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppTheme.spaceSm),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      Get.snackbar(
-                        'طباعة',
-                        'جاري إرسال الفاتورة إلى طابعة البلوتوث الحرارية...',
-                      );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(44),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                      ),
-                    ),
-                    icon: const Icon(Icons.print, size: 16),
-                    label: const Text('طباعة حرارية'),
-                  ),
-                ),
-
-              ],
-            ),
             const SizedBox(height: 20),
           ],
         ),

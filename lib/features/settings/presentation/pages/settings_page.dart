@@ -7,8 +7,46 @@ import '../../../../core/widgets/currency_selector_pill.dart';
 import '../controllers/settings_controller.dart';
 import '../widgets/sub_notification_tile.dart';
 
-class SettingsPage extends GetView<SettingsController> {
+class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  late final SettingsController controller;
+  late final TextEditingController _nameController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
+  bool _initializedControllers = false;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<SettingsController>();
+    _nameController = TextEditingController();
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+  }
+
+  void _syncControllersWithProfile() {
+    final profile = controller.userProfile.value;
+    if (profile != null && !_initializedControllers) {
+      _nameController.text = profile.name;
+      _emailController.text = profile.email;
+      _phoneController.text = profile.phone;
+      _initializedControllers = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +62,8 @@ class SettingsPage extends GetView<SettingsController> {
         return const Scaffold(body: Center(child: Text('Failed to load settings')));
       }
 
+      _syncControllersWithProfile();
+
       final isRtl = settings.language == 'ar';
       final theme = Theme.of(context);
 
@@ -31,12 +71,7 @@ class SettingsPage extends GetView<SettingsController> {
         textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
         child: Scaffold(
           appBar: AppBar(
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('settings'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold) ,),
-              ],
-            ),
+            title: Text('settings'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             actions: [
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 4.0),
@@ -48,18 +83,19 @@ class SettingsPage extends GetView<SettingsController> {
           body: ListView(
             padding: const EdgeInsets.all(16.0),
             children: [
-              // User Profile Card
+              // User Profile Card with Editable Text Fields
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
                           const CircleAvatar(
-                            radius: 30,
+                            radius: 26,
                             backgroundColor: AppTheme.secondaryTeal,
-                            child: Icon(Icons.person, color: Colors.white, size: 36),
+                            child: Icon(Icons.person, color: Colors.white, size: 30),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -68,7 +104,7 @@ class SettingsPage extends GetView<SettingsController> {
                               children: [
                                 Row(
                                   children: [
-                                    Text(profile.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                    Text(profile.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                                     const SizedBox(width: 6),
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -87,17 +123,79 @@ class SettingsPage extends GetView<SettingsController> {
                                   ],
                                 ),
                                 const SizedBox(height: 2),
-                                Text(profile.email, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
-                                Text(profile.phone, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                                Text('بيانات الملف الشخصي والمستخدم', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                               ],
                             ),
                           ),
-                          OutlinedButton.icon(
-                            onPressed: () {},
-                            icon: const Icon(Icons.edit, size: 14),
-                            label: Text('edit'.tr, style: const TextStyle(fontSize: 12)),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              controller.updateUserProfile(
+                                name: _nameController.text.trim(),
+                                email: _emailController.text.trim(),
+                                phone: _phoneController.text.trim(),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.primaryNavy,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            icon: const Icon(Icons.save, size: 14),
+                            label: const Text('حفظ', style: TextStyle(fontSize: 11)),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Name Field
+                      Text('الاسم الكامل', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade800)),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: _nameController,
+                        decoration: InputDecoration(
+                          hintText: 'الاسم الكامل',
+                          prefixIcon: const Icon(Icons.person_outline, size: 20, color: AppTheme.primaryNavy),
+                          filled: true,
+                          fillColor: theme.colorScheme.surfaceContainerLow,
+                          contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm), borderSide: BorderSide.none),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Email Field
+                      Text('البريد الإلكتروني', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade800)),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          hintText: 'البريد الإلكتروني',
+                          prefixIcon: const Icon(Icons.email_outlined, size: 20, color: AppTheme.primaryNavy),
+                          filled: true,
+                          fillColor: theme.colorScheme.surfaceContainerLow,
+                          contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm), borderSide: BorderSide.none),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Phone Field
+                      Text('رقم الجوال', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade800)),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: _phoneController,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          hintText: 'رقم الجوال',
+                          prefixIcon: const Icon(Icons.phone_outlined, size: 20, color: AppTheme.primaryNavy),
+                          filled: true,
+                          fillColor: theme.colorScheme.surfaceContainerLow,
+                          contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm), borderSide: BorderSide.none),
+                        ),
                       ),
                       const SizedBox(height: 16),
 
@@ -182,6 +280,66 @@ class SettingsPage extends GetView<SettingsController> {
                       Text(
                         profile.activeMode == 'personal' ? 'mode_personal_desc'.tr : 'mode_store_desc'.tr,
                         style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Section 2: Financial Balance Overview
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(Icons.account_balance, color: AppTheme.secondaryTeal),
+                              const SizedBox(width: 8),
+                              Text('financials_and_currencies'.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            ],
+                          ),
+                          Text('primary_and_accounting'.tr, style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Balance Banner
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppTheme.primaryNavy,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('actual_available_cash'.tr, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.secondaryTeal,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text('cash_and_bank'.tr, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '${settings.availableBalance.toStringAsFixed(2)} ${settings.currencySymbol}',
+                              style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -548,61 +706,6 @@ class SettingsPage extends GetView<SettingsController> {
                             ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              // Section 4: Data Management & Backup
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.cloud_sync, color: AppTheme.secondaryTeal),
-                          const SizedBox(width: 8),
-                          Text('data_management_and_security'.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Obx(() {
-                        return ElevatedButton.icon(
-                          onPressed: controller.isBackingUp.value ? null : () => controller.triggerBackup(),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primaryNavy,
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size.fromHeight(48),
-                          ),
-                          icon: controller.isBackingUp.value
-                              ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                              : const Icon(Icons.cloud_upload),
-                          label: Text(controller.isBackingUp.value ? 'syncing'.tr : 'cloud_backup_now'.tr),
-                        );
-                      }),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () {},
-                              icon: const Icon(Icons.table_view, size: 16),
-                              label: Text('export_csv'.tr),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () {},
-                              icon: const Icon(Icons.picture_as_pdf, size: 16),
-                              label: Text('export_pdf'.tr),
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),

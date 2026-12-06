@@ -4,6 +4,7 @@ import '../models/customer_model.dart';
 abstract class CustomersLocalDataSource {
   Future<List<CustomerModel>> getCustomers();
   Future<void> addCustomer(CustomerModel customer);
+  Future<void> deleteCustomer(String id);
 }
 
 class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
@@ -40,6 +41,16 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
     );
   }
 
+  @override
+  Future<void> deleteCustomer(String id) async {
+    final current = await getCustomers();
+    current.removeWhere((c) => c.id == id);
+    await storage.write(
+      keyCustomers,
+      current.map((e) => e.toJson()).toList(),
+    );
+  }
+
   List<CustomerModel> _getInitialMockCustomers() {
     return const [
       CustomerModel(
@@ -49,6 +60,7 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
         email: 'fahad@alofoq.com',
         totalPurchases: 84500.00,
         avatarInitials: 'ف',
+        contactType: 'customer',
       ),
       CustomerModel(
         id: '2',
@@ -56,7 +68,8 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
         phone: '+966 55 987 6543',
         email: 'abdulrahman@taameer.sa',
         totalPurchases: 142000.00,
-        avatarInitials: 'ع',
+        avatarInitials: 'س',
+        contactType: 'supplier',
       ),
       CustomerModel(
         id: '3',
@@ -65,6 +78,7 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
         email: 'm.alqahtani@alsaree.com',
         totalPurchases: 32000.00,
         avatarInitials: 'م',
+        contactType: 'importer',
       ),
       CustomerModel(
         id: '4',
@@ -72,7 +86,8 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
         phone: '+966 53 111 2233',
         email: 'khalid@modernbuild.sa',
         totalPurchases: 65400.00,
-        avatarInitials: 'خ',
+        avatarInitials: 'ع',
+        contactType: 'customer',
       ),
       CustomerModel(
         id: '5',
@@ -80,7 +95,8 @@ class CustomersLocalDataSourceImpl implements CustomersLocalDataSource {
         phone: '+966 56 777 8899',
         email: 'saud@expert.sa',
         totalPurchases: 18500.00,
-        avatarInitials: 'س',
+        avatarInitials: 'م',
+        contactType: 'supplier',
       ),
     ];
   }

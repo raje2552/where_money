@@ -8,6 +8,7 @@ class CustomerModel extends Customer {
     required super.email,
     required super.totalPurchases,
     required super.avatarInitials,
+    super.contactType = 'customer',
   });
 
   factory CustomerModel.fromJson(Map<String, dynamic> json) {
@@ -18,6 +19,7 @@ class CustomerModel extends Customer {
       email: json['email'] as String? ?? '',
       totalPurchases: (json['totalPurchases'] as num?)?.toDouble() ?? 0.0,
       avatarInitials: json['avatarInitials'] as String? ?? 'ع',
+      contactType: json['contactType'] as String? ?? 'customer',
     );
   }
 
@@ -29,6 +31,7 @@ class CustomerModel extends Customer {
       'email': email,
       'totalPurchases': totalPurchases,
       'avatarInitials': avatarInitials,
+      'contactType': contactType,
     };
   }
 
@@ -40,6 +43,7 @@ class CustomerModel extends Customer {
       email: entity.email,
       totalPurchases: entity.totalPurchases,
       avatarInitials: entity.avatarInitials,
+      contactType: entity.contactType,
     );
   }
 }

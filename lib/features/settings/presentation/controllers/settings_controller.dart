@@ -81,6 +81,17 @@ class SettingsController extends GetxController {
     }
   }
 
+  void updateUserProfile({String? name, String? email, String? phone}) {
+    if (userProfile.value != null) {
+      userProfile.value = userProfile.value!.copyWith(
+        name: name,
+        email: email,
+        phone: phone,
+      );
+      Get.snackbar('الملف الشخصي', 'تم حفظ التغييرات بنجاح');
+    }
+  }
+
   void setCurrency(String code, String symbol, String name) async {
     if (appSettings.value != null) {
       final oldCurrency = appSettings.value!.primaryCurrency;
