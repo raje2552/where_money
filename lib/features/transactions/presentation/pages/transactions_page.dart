@@ -5,7 +5,6 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
 import '../controllers/transactions_controller.dart';
 import '../widgets/transaction_card_widget.dart';
-import 'add_transaction_page.dart';
 
 class TransactionsPage extends GetView<TransactionsController> {
   const TransactionsPage({super.key});
@@ -19,7 +18,7 @@ class TransactionsPage extends GetView<TransactionsController> {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: Text('العمليات'),
+          title: const Text('العمليات'),
           actions: [
             IconButton(
               icon: const Icon(Icons.notifications_outlined),
@@ -78,7 +77,6 @@ class TransactionsPage extends GetView<TransactionsController> {
                       ),
                     ),
                     const SizedBox(height: AppTheme.spaceSm),
-                    // Filter Chips
                   ],
                 ),
               ),
@@ -104,14 +102,14 @@ class TransactionsPage extends GetView<TransactionsController> {
                               if (showDateHeader) ...[
                                 if (index > 0)
                                   const SizedBox(height: AppTheme.spaceMd),
-                                    Text(
-                                      item.dateStr,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                        color: AppTheme.primaryNavy,
-                                      ),
-                                    ),
+                                Text(
+                                  item.dateStr,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                    color: AppTheme.primaryNavy,
+                                  ),
+                                ),
                                 const SizedBox(height: AppTheme.spaceSm),
                               ],
                               TransactionCardWidget(
@@ -137,13 +135,6 @@ class TransactionsPage extends GetView<TransactionsController> {
             ],
           );
         }),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () => Get.to(() => const AddTransactionPage()),
-          backgroundColor: AppTheme.secondaryTeal,
-          foregroundColor: Colors.white,
-          shape: const CircleBorder(),
-          child: const Icon(Icons.add, size: 28),
-        ),
         bottomNavigationBar: const AppBottomNavBar(currentIndex: 1),
       ),
     );

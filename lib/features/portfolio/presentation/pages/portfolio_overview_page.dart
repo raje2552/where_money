@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../../core/widgets/currency_selector_pill.dart';
 import '../controllers/portfolio_controller.dart';
 import '../widgets/business_entity_card.dart';
 import '../widgets/period_filter_item.dart';
+import '../widgets/spending_overview_widget.dart';
 import 'business_entity_setup_page.dart';
 
 class PortfolioOverviewPage extends GetView<PortfolioController> {
@@ -12,7 +14,6 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isRtl = Get.locale?.languageCode == 'ar';
 
     return Directionality(
@@ -25,6 +26,10 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
             onPressed: () => Get.back(),
           ),
           actions: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4.0),
+              child: CurrencySelectorPill(),
+            ),
             IconButton(
               icon: const Icon(Icons.notifications_outlined),
               onPressed: () {},
@@ -68,11 +73,25 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
               ),
               const SizedBox(height: AppTheme.spaceLg),
 
-              // Consolidated Performance Hero Card
+              // Consolidated Performance Hero Card with Rich Theme Gradient
               Container(
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryNavy,
+                  gradient: const LinearGradient(
+                    colors: [
+                      AppTheme.primaryNavy,
+                      Color(0xFF1E3A66),
+                    ],
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                  ),
                   borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.primaryNavy.withValues(alpha: 0.25),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
                 child: Column(
@@ -236,100 +255,11 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
               ),
               const SizedBox(height: AppTheme.spaceLg),
 
-              // Portfolio Diversification Section
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTheme.spaceMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.pie_chart, color: AppTheme.primaryNavy, size: 20),
-                              const SizedBox(width: AppTheme.spaceSm),
-                              Text('income_diversification'.tr, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppTheme.spaceMd),
-                      // Multi-color progress bar
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        child: SizedBox(
-                          height: 12,
-                          child: Row(
-                            children: controller.businessEntities.map((entity) {
-                              Color color;
-                              if (entity.diversificationPercentage == 45) {
-                                color = AppTheme.primaryNavy;
-                              } else if (entity.diversificationPercentage == 28) {
-                                color = AppTheme.secondaryTeal;
-                              } else if (entity.diversificationPercentage == 18) {
-                                color = Colors.amber.shade700;
-                              } else {
-                                color = Colors.blue.shade300;
-                              }
-                              return Expanded(
-                                flex: entity.diversificationPercentage.toInt(),
-                                child: Container(color: color),
-                              );
-                            }).toList(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: AppTheme.spaceMd),
-                      GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: 3.2,
-                          crossAxisSpacing: AppTheme.spaceSm,
-                          mainAxisSpacing: AppTheme.spaceSm,
-                        ),
-                        itemCount: controller.businessEntities.length,
-                        itemBuilder: (context, index) {
-                          final entity = controller.businessEntities[index];
-                          Color dotColor;
-                          if (index == 0) {
-                            dotColor = AppTheme.primaryNavy;
-                          } else if (index == 1) {
-                            dotColor = AppTheme.secondaryTeal;
-                          } else if (index == 2) {
-                            dotColor = Colors.amber.shade700;
-                          } else {
-                            dotColor = Colors.blue.shade300;
-                          }
-
-                          return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: AppTheme.spaceSm, vertical: AppTheme.spaceSm),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.surfaceContainerLow,
-                              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(width: 10, height: 10, decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle)),
-                                    const SizedBox(width: AppTheme.spaceSm),
-                                    Text(entity.name.split(' ')[1], style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
-                                  ],
-                                ),
-                                Text('${entity.diversificationPercentage.toInt()}%', style: TextStyle(fontWeight: FontWeight.bold, color: dotColor)),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
+              // Spending Overview & Monthly Budget Custom Widget Section
+              SpendingOverviewWidget(
+                entities: controller.businessEntities,
+                totalRevenue: summary.totalRevenue,
+                currencySymbol: currSym,
               ),
               const SizedBox(height: AppTheme.spaceLg),
 
@@ -415,53 +345,6 @@ class PortfolioOverviewPage extends GetView<PortfolioController> {
                   },
                 );
               }),
-
-              // Governance Section
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTheme.spaceMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.swap_horiz, color: AppTheme.secondaryTeal),
-                          const SizedBox(width: AppTheme.spaceSm),
-                          Text('governance_section'.tr, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                        ],
-                      ),
-                      const SizedBox(height: AppTheme.spaceMd),
-                      Container(
-                        padding: const EdgeInsets.all(AppTheme.spaceMd),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(Icons.shield_outlined, color: AppTheme.secondaryTeal, size: 20),
-                            const SizedBox(width: AppTheme.spaceSm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('strict_isolation'.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                                  const SizedBox(height: AppTheme.spaceXs),
-                                  const Text(
-                                    'تتم المناقلات النقدية كـ "قيد تمويل داخلي بين ذمم شقيقة" معزولة ضريبياً لمنع احتساب مبيعات وهمية أو خلط الالتزامات بين السجلات.',
-                                    style: TextStyle(fontSize: 11, color: Colors.grey),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
               const SizedBox(height: AppTheme.spaceLg),
             ],
           );

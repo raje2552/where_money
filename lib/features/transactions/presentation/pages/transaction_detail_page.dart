@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/launcher_helper.dart';
 import '../../domain/entities/transaction_item.dart';
 import '../widgets/detail_row_widget.dart';
 import '../widgets/sold_item_card.dart';
@@ -13,30 +13,6 @@ class TransactionDetailPage extends StatelessWidget {
 
   const TransactionDetailPage({super.key, required this.transaction});
 
-  Future<void> _makePhoneCall(String phoneNumber) async {
-    final cleanPhone = phoneNumber.replaceAll(RegExp(r'[^0-9+]'), '');
-    final Uri launchUri = Uri(scheme: 'tel', path: cleanPhone);
-    try {
-      await launchUrl(launchUri);
-    } catch (e) {
-      try {
-        await launchUrl(launchUri, mode: LaunchMode.externalApplication);
-      } catch (e2) {
-        Get.snackbar('خطأ', 'تعذر فتح تطبيق الاتصال: $e2');
-      }
-    }
-  }
-
-  Future<void> _openWhatsApp(String phoneNumber) async {
-    final cleanPhone = phoneNumber.replaceAll(RegExp(r'[^0-9+]'), '');
-    final Uri whatsappUri = Uri.parse('https://wa.me/$cleanPhone');
-    try {
-      await launchUrl(whatsappUri, mode: LaunchMode.externalApplication);
-    } catch (e) {
-      Get.snackbar('خطأ', 'تعذر فتح تطبيق واتساب: $e');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -46,10 +22,10 @@ class TransactionDetailPage extends StatelessWidget {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: Column(
+          title: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'تفاصيل المعاملة',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
@@ -248,7 +224,7 @@ class TransactionDetailPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: ElevatedButton.icon(
-                            onPressed: () => _openWhatsApp(transaction.customerPhone),
+                            onPressed: () => LauncherHelper.openWhatsApp(transaction.customerPhone),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppTheme.secondaryTeal,
                               foregroundColor: Colors.white,
@@ -260,7 +236,7 @@ class TransactionDetailPage extends StatelessWidget {
                         const SizedBox(width: AppTheme.spaceSm),
                         Expanded(
                           child: ElevatedButton.icon(
-                            onPressed: () => _makePhoneCall(transaction.customerPhone),
+                            onPressed: () => LauncherHelper.makePhoneCall(transaction.customerPhone),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppTheme.secondaryTeal,
                               foregroundColor: Colors.white,
@@ -366,14 +342,9 @@ class TransactionDetailPage extends StatelessWidget {
                       return SoldItemCard(item: item);
                     }),
                     const Divider(height: 24),
-                    SummaryRowWidget(
-                      label: 'المجموع الفرعي (قبل الضريبة)',
-                      value: '${transaction.subtotal.toStringAsFixed(2)} ر.س',
-                      isBold: false,
-                    ),
                     const SizedBox(height: 8),
                     SummaryRowWidget(
-                      label: 'الإجمالي النهائي المستلم',
+                      label: 'الفاتورة النهائي ',
                       value: '${transaction.amount.toStringAsFixed(2)} ر.س',
                       isBold: true,
                     ),
@@ -426,7 +397,7 @@ class TransactionDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'مطابقة لاشتراطات هيئة الزكاة والضريبة والجمارك (ZATCA Phase 2). الرمز مشفر رقمياً وموثق بالسجل السحابي.',
+                            'مطابقة لااشتراطات هيئة الزكاة والضريبة والجمارك (ZATCA Phase 2). الرمز مشفر رقمياً وموثق بالسجل السحابي.',
                             style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 10,

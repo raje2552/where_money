@@ -7,6 +7,7 @@ import 'core/services/preferences_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/portfolio/presentation/bindings/portfolio_binding.dart';
 import 'features/portfolio/presentation/pages/portfolio_overview_page.dart';
+import 'features/settings/presentation/bindings/settings_binding.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,7 @@ void main() async {
   Get.put<SharedPreferences>(prefs);
   
   PortfolioBinding().dependencies();
+  SettingsBinding().dependencies();
 
   // Read saved preferences on startup
   final savedLang = prefs.getString(PreferencesService.keyLang) ?? 'ar';

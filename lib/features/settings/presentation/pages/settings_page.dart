@@ -3,8 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
-import '../../domain/entities/app_settings.dart';
+import '../../../../core/widgets/currency_selector_pill.dart';
 import '../controllers/settings_controller.dart';
+import '../widgets/sub_notification_tile.dart';
 
 class SettingsPage extends GetView<SettingsController> {
   const SettingsPage({super.key});
@@ -33,9 +34,16 @@ class SettingsPage extends GetView<SettingsController> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('settings'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                Text('settings'.tr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold) ,),
               ],
             ),
+            actions: [
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4.0),
+                child: CurrencySelectorPill(),
+              ),
+              IconButton(icon: const Icon(Icons.notifications_outlined), onPressed: () {}),
+            ],
           ),
           body: ListView(
             padding: const EdgeInsets.all(16.0),
@@ -174,106 +182,6 @@ class SettingsPage extends GetView<SettingsController> {
                       Text(
                         profile.activeMode == 'personal' ? 'mode_personal_desc'.tr : 'mode_store_desc'.tr,
                         style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              // Section 2: Financial & Currency Settings
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.account_balance, color: AppTheme.secondaryTeal),
-                              const SizedBox(width: 8),
-                              Text('financials_and_currencies'.tr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                            ],
-                          ),
-                          Text('primary_and_accounting'.tr, style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Balance Banner
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppTheme.primaryNavy,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('actual_available_cash'.tr, style: const TextStyle(color: Colors.white70, fontSize: 12)),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.secondaryTeal,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text('cash_and_bank'.tr, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              '${settings.availableBalance.toStringAsFixed(2)} ${settings.currencySymbol}',
-                              style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
-                            ),
-                            const SizedBox(height: 12),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Currencies Grid
-                      Text('primary_system_currency'.tr, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 8),
-                      GridView.count(
-                        crossAxisCount: 2,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        childAspectRatio: 2.2,
-                        crossAxisSpacing: 8,
-                        mainAxisSpacing: 8,
-                        children: [
-                          _buildCurrencyCard('SAR', 'ر.س', 'الريال السعودي', settings),
-                          _buildCurrencyCard('USD', '\$', 'الدولار الأمريكي', settings),
-                          _buildCurrencyCard('EUR', '€', 'اليورو الأوروبي', settings),
-                          _buildCurrencyCard('AED', 'د.إ', 'الدرهم الإماراتي', settings),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.info_outline, color: AppTheme.secondaryTeal, size: 18),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                'currency_policy_notice'.tr,
-                                style: TextStyle(color: Colors.grey.shade600, fontSize: 11, height: 1.3),
-                              ),
-                            ),
-                          ],
-                        ),
                       ),
                     ],
                   ),
@@ -553,10 +461,30 @@ class SettingsPage extends GetView<SettingsController> {
                         activeThumbColor: AppTheme.secondaryTeal,
                       ),
                       if (settings.masterNotifications) ...[
-                        _buildSubNotificationTile('financial_alerts'.tr, 'financial_alerts_sub'.tr, settings.financialAlerts, (v) => controller.toggleFinancialAlerts(v)),
-                        _buildSubNotificationTile('inventory_alerts'.tr, 'inventory_alerts_sub'.tr, settings.inventoryAlerts, (v) => controller.toggleInventoryAlerts(v)),
-                        _buildSubNotificationTile('debt_reminders'.tr, 'debt_reminders_sub'.tr, settings.debtReminders, (v) => controller.toggleDebtReminders(v)),
-                        _buildSubNotificationTile('security_alerts'.tr, 'security_alerts_sub'.tr, settings.securityAlerts, (v) => controller.toggleSecurityAlerts(v)),
+                        SubNotificationTile(
+                          title: 'financial_alerts'.tr,
+                          subtitle: 'financial_alerts_sub'.tr,
+                          value: settings.financialAlerts,
+                          onChanged: (v) => controller.toggleFinancialAlerts(v),
+                        ),
+                        SubNotificationTile(
+                          title: 'inventory_alerts'.tr,
+                          subtitle: 'inventory_alerts_sub'.tr,
+                          value: settings.inventoryAlerts,
+                          onChanged: (v) => controller.toggleInventoryAlerts(v),
+                        ),
+                        SubNotificationTile(
+                          title: 'debt_reminders'.tr,
+                          subtitle: 'debt_reminders_sub'.tr,
+                          value: settings.debtReminders,
+                          onChanged: (v) => controller.toggleDebtReminders(v),
+                        ),
+                        SubNotificationTile(
+                          title: 'security_alerts'.tr,
+                          subtitle: 'security_alerts_sub'.tr,
+                          value: settings.securityAlerts,
+                          onChanged: (v) => controller.toggleSecurityAlerts(v),
+                        ),
                       ],
                     ],
                   ),
@@ -723,65 +651,5 @@ class SettingsPage extends GetView<SettingsController> {
         ),
       );
     });
-  }
-
-  Widget _buildSubNotificationTile(String title, String subtitle, bool value, ValueChanged<bool> onChanged) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                Text(subtitle, style: const TextStyle(fontSize: 10, color: Colors.grey)),
-              ],
-            ),
-          ),
-          Switch(
-            value: value,
-            onChanged: (val) => onChanged(val),
-            activeThumbColor: AppTheme.secondaryTeal,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCurrencyCard(String code, String symbol, String name, AppSettings settings) {
-    final isSelected = settings.primaryCurrency == code;
-    return GestureDetector(
-      onTap: () => controller.setCurrency(code, symbol, name),
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: isSelected ? AppTheme.secondaryTeal.withValues(alpha: 0.15) : Theme.of(Get.context!).colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: isSelected ? AppTheme.secondaryTeal : Colors.transparent,
-            width: 1.5,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(code, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                  Text(name, style: const TextStyle(fontSize: 10, color: Colors.grey)),
-                ],
-              ),
-            ),
-            if (isSelected) const Icon(Icons.check_circle, color: AppTheme.secondaryTeal, size: 18),
-          ],
-        ),
-      ),
-    );
   }
 }
