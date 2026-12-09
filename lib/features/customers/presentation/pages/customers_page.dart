@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../../core/widgets/app_filter_chip.dart';
 import '../../../../core/widgets/currency_selector_pill.dart';
-import '../../../portfolio/presentation/widgets/filter_chip_sales.dart';
 import '../controllers/customers_controller.dart';
 import '../widgets/customer_card_widget.dart';
 import 'add_customer_page.dart';
@@ -67,33 +67,33 @@ class CustomersPage extends GetView<CustomersController> {
                     ),
                     const SizedBox(height: AppTheme.spaceSm),
 
-                    // Filter Chips Row
+                    // Filter Chips Row using AppFilterChip Custom Widget from Core
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
-                          FilterChipSales(
+                          AppFilterChip(
                             index: 0,
                             label: 'الكل (${controller.customers.length})',
                             isSelected: controller.selectedFilterTab.value == 0,
                             onTap: () => controller.changeFilterTab(0),
                           ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          FilterChipSales(
+                          AppFilterChip(
                             index: 1,
                             label: 'العملاء',
                             isSelected: controller.selectedFilterTab.value == 1,
                             onTap: () => controller.changeFilterTab(1),
                           ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          FilterChipSales(
+                          AppFilterChip(
                             index: 2,
                             label: 'الموردين',
                             isSelected: controller.selectedFilterTab.value == 2,
                             onTap: () => controller.changeFilterTab(2),
                           ),
                           const SizedBox(width: AppTheme.spaceSm),
-                          FilterChipSales(
+                          AppFilterChip(
                             index: 3,
                             label: 'المستوردين',
                             isSelected: controller.selectedFilterTab.value == 3,

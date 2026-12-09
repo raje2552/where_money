@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../../core/widgets/app_filter_chip.dart';
+import '../../../../core/widgets/financial_row_tile.dart';
 import '../../../transactions/presentation/pages/add_transaction_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../../domain/entities/sales_invoice.dart';
-import '../widgets/filter_chip_sales.dart';
 
 class SalesLedgerPage extends StatefulWidget {
   final BusinessEntity? entity;
@@ -150,33 +151,33 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Filter Chips Row using FilterChipSales Custom Widget
+            // Filter Chips Row using AppFilterChip Custom Widget from Core
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  FilterChipSales(
+                  AppFilterChip(
                     index: 0,
                     label: 'الكل (8)',
                     isSelected: _selectedFilter == 0,
                     onTap: () => setState(() => _selectedFilter = 0),
                   ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  FilterChipSales(
+                  AppFilterChip(
                     index: 1,
                     label: 'المستخلصات الجارية',
                     isSelected: _selectedFilter == 1,
                     onTap: () => setState(() => _selectedFilter = 1),
                   ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  FilterChipSales(
+                  AppFilterChip(
                     index: 2,
                     label: 'المعتمدة',
                     isSelected: _selectedFilter == 2,
                     onTap: () => setState(() => _selectedFilter = 2),
                   ),
                   const SizedBox(width: AppTheme.spaceSm),
-                  FilterChipSales(
+                  AppFilterChip(
                     index: 3,
                     label: 'المحصلة',
                     isSelected: _selectedFilter == 3,
@@ -202,59 +203,14 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             ),
             const SizedBox(height: AppTheme.spaceMd),
 
-            // Invoices List using SalesInvoice Entity
+            // Invoices List using FinancialRowTile Custom Widget from Core
             ..._mockSalesInvoices.map((invoice) {
-              return Card(
-                margin: const EdgeInsets.only(bottom: AppTheme.spaceSm),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTheme.spaceMd),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 42,
-                        height: 42,
-                        decoration: BoxDecoration(
-                          color: invoice.statusColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        ),
-                        child: Icon(Icons.description_outlined, color: invoice.statusColor, size: 22),
-                      ),
-                      const SizedBox(width: AppTheme.spaceMd),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    invoice.title,
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  '+${invoice.amount.toStringAsFixed(2)} ر.س',
-                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.primaryNavy),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('${invoice.party} • ${invoice.date}', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              return FinancialRowTile(
+                title: invoice.title,
+                amount: invoice.amount,
+                iconData: Icons.description_outlined,
+                iconColor: AppTheme.secondaryTeal,
+                isPositive: true,
               );
             }),
             const SizedBox(height: AppTheme.spaceLg),
