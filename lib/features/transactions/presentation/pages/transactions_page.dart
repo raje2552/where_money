@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../../core/widgets/financial_row_tile.dart';
 import '../controllers/transactions_controller.dart';
-import '../widgets/transaction_card_widget.dart';
 
 class TransactionsPage extends GetView<TransactionsController> {
   const TransactionsPage({super.key});
@@ -81,7 +80,7 @@ class TransactionsPage extends GetView<TransactionsController> {
                 ),
               ),
 
-              // Transactions List grouped by date
+              // Transactions List grouped by date using FinancialRowTile Custom Widget
               Expanded(
                 child: items.isEmpty
                     ? const Center(child: Text('لا توجد عمليات'))
@@ -112,7 +111,7 @@ class TransactionsPage extends GetView<TransactionsController> {
                                 ),
                                 const SizedBox(height: AppTheme.spaceSm),
                               ],
-                              TransactionCardWidget(
+                              FinancialRowTile(
                                 item: item,
                                 currencySymbol: currSym,
                               ),

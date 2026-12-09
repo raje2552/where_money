@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_theme.dart';
+import '../theme/app_theme.dart';
 
-class FilterChipSales extends StatelessWidget {
+class AppFilterChip extends StatelessWidget {
   final int index;
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const FilterChipSales({
+  const AppFilterChip({
     super.key,
     required this.index,
     required this.label,
