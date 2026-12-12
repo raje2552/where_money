@@ -8,6 +8,7 @@ import '../../../transactions/presentation/pages/transactions_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../widgets/accounting_ledger_tile.dart';
 import '../widgets/journal_entry_row.dart';
+import 'assets_ledger_page.dart';
 import 'purchases_ledger_page.dart';
 import 'sales_ledger_page.dart';
 
@@ -254,6 +255,9 @@ class BusinessEntityDetailPage extends StatelessWidget {
                       icon: Icons.inventory_2_outlined,
                       title: 'سجل الأصول والمخزون والمعدات',
                       isRed: false,
+                      onTap: () {
+                        Get.to(() => AssetsLedgerPage(entity: entity));
+                      },
                     ),
                     const Divider(height: 20),
                     AccountingLedgerTile(

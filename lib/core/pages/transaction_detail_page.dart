@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/utils/launcher_helper.dart';
-import '../../domain/entities/transaction_item.dart';
-import '../widgets/detail_row_widget.dart';
-import '../widgets/sold_item_card.dart';
-import '../widgets/summary_row_widget.dart';
+import '../../features/transactions/domain/entities/transaction_item.dart';
+import '../../features/transactions/presentation/widgets/detail_row_widget.dart';
+import '../../features/transactions/presentation/widgets/sold_item_card.dart';
+import '../../features/transactions/presentation/widgets/summary_row_widget.dart';
+import '../theme/app_theme.dart';
+import '../utils/launcher_helper.dart';
 
 class TransactionDetailPage extends StatelessWidget {
   final TransactionItem transaction;
@@ -57,13 +57,37 @@ class TransactionDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '${transaction.dateStr} • ${transaction.timeStr}',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '• ${transaction.timeStr}',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          '${transaction.transactionNo}#',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 10,
+                            fontFamily: 'Inter',
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
+                  const SizedBox(height: AppTheme.spaceMd),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
@@ -84,6 +108,7 @@ class TransactionDetailPage extends StatelessWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: AppTheme.spaceMd),
                 ],
               ),
             ),
@@ -123,16 +148,11 @@ class TransactionDetailPage extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              Directionality(
-                                textDirection: isRtl
-                                    ? TextDirection.ltr
-                                    : TextDirection.rtl,
-                                child: Text(
-                                  transaction.customerPhone,
-                                  style: TextStyle(
-                                    color: Colors.grey.shade600,
-                                    fontSize: 12,
-                                  ),
+                              Text(
+                                transaction.customerPhone,
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontSize: 12,
                                 ),
                               ),
                             ],
@@ -154,7 +174,7 @@ class TransactionDetailPage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                'آجمالي مشتريات سابقة',
+                                'إجمالي مشتريات سابقة',
                                 style: TextStyle(
                                   color: Colors.grey,
                                   fontSize: 11,
@@ -357,6 +377,28 @@ class TransactionDetailPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppTheme.spaceSm),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Get.snackbar(
+                        'طباعة',
+                        'جاري إرسال الفاتورة إلى طابعة البلوتوث الحرارية...',
+                      );
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(44),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                      ),
+                    ),
+                    icon: const Icon(Icons.print, size: 16),
+                    label: const Text('طباعة حرارية'),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 20),
           ],
         ),

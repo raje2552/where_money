@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/app_primary_button.dart';
 import '../../domain/entities/business_entity.dart';
 import '../pages/business_entity_detail_page.dart';
 
@@ -110,23 +111,13 @@ class BusinessEntityCard extends StatelessWidget {
               const SizedBox(height: AppTheme.spaceSm),
 
               const SizedBox(height: AppTheme.spaceMd),
-              ElevatedButton(
+              AppPrimaryButton(
+                label: entity.actionText,
+                icon: Icons.arrow_back,
+                height: 42,
                 onPressed: onTap ?? () {
                   Get.to(() => BusinessEntityDetailPage(entity: entity, currencySymbol: currencySymbol));
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryNavy,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(42),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(entity.actionText),
-                    const SizedBox(width: AppTheme.spaceSm),
-                    const Icon(Icons.arrow_back, size: 16),
-                  ],
-                ),
               ),
             ],
           ),
