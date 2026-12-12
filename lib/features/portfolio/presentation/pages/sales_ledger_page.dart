@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
 import '../../../../core/widgets/app_filter_chip.dart';
+import '../../../../core/widgets/app_primary_button.dart';
+import '../../../../core/widgets/app_secondary_button.dart';
 import '../../../../core/widgets/financial_row_tile.dart';
 import '../../../transactions/presentation/pages/add_transaction_page.dart';
 import '../../domain/entities/business_entity.dart';
@@ -207,6 +209,7 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             ..._mockSalesInvoices.map((invoice) {
               return FinancialRowTile(
                 title: invoice.title,
+                subtitle: invoice.party,
                 amount: invoice.amount,
                 iconData: Icons.description_outlined,
                 iconColor: AppTheme.secondaryTeal,
@@ -215,31 +218,19 @@ class _SalesLedgerPageState extends State<SalesLedgerPage> {
             }),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Action Buttons
-            ElevatedButton.icon(
-              onPressed: () {
-                Get.to(() => const AddTransactionPage());
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryNavy,
-                foregroundColor: Colors.white,
-                minimumSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
-              ),
-              icon: const Icon(Icons.add_circle_outline),
-              label: const Text('فاتورة مبيعات جديدة', style: TextStyle(fontWeight: FontWeight.bold)),
+            // Action Buttons using Core AppPrimaryButton & AppSecondaryButton
+            AppPrimaryButton(
+              label: 'فاتورة مبيعات جديدة',
+              icon: Icons.add_circle_outline,
+              onPressed: () => Get.to(() => const AddTransactionPage()),
             ),
             const SizedBox(height: AppTheme.spaceSm),
-            OutlinedButton.icon(
+            AppSecondaryButton(
+              label: 'تصدير دفتر المبيعات PDF',
+              icon: Icons.picture_as_pdf,
               onPressed: () {
                 Get.snackbar('تصدير', 'تم تصدير دفتر المبيعات بصيغة PDF بنجاح');
               },
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
-              ),
-              icon: const Icon(Icons.picture_as_pdf, size: 16),
-              label: const Text('تصدير دفتر المبيعات PDF'),
             ),
             const SizedBox(height: 20),
           ],

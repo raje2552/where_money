@@ -101,15 +101,33 @@ class TransactionsPage extends GetView<TransactionsController> {
                               if (showDateHeader) ...[
                                 if (index > 0)
                                   const SizedBox(height: AppTheme.spaceMd),
-                                Text(
-                                  item.dateStr,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
-                                    color: AppTheme.primaryNavy,
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppTheme.spaceSm,
+                                    top: AppTheme.spaceXs,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 4,
+                                        height: 16,
+                                        decoration: BoxDecoration(
+                                          color: AppTheme.secondaryTeal,
+                                          borderRadius: BorderRadius.circular(2),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        item.dateStr,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                          color: AppTheme.primaryNavy,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(height: AppTheme.spaceSm),
                               ],
                               FinancialRowTile(
                                 item: item,
