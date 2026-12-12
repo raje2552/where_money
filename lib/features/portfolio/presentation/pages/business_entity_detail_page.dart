@@ -8,6 +8,7 @@ import '../../../transactions/presentation/pages/transactions_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../widgets/accounting_ledger_tile.dart';
 import '../widgets/journal_entry_row.dart';
+import '../widgets/linked_customers_horizontal_list.dart';
 import 'assets_ledger_page.dart';
 import 'purchases_ledger_page.dart';
 import 'sales_ledger_page.dart';
@@ -202,6 +203,10 @@ class BusinessEntityDetailPage extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: AppTheme.spaceLg),
+
+            // Linked Customers / Contacts Horizontal Story-Style Row Custom Widget
+            const LinkedCustomersHorizontalList(),
             const SizedBox(height: AppTheme.spaceLg),
 
             Card(
