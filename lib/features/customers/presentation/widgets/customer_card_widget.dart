@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/launcher_helper.dart';
 import '../../domain/entities/customer.dart';
@@ -33,7 +34,11 @@ class CustomerCardWidget extends StatelessWidget {
                   backgroundColor: AppTheme.primaryNavy,
                   child: Text(
                     customer.avatarInitials,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppTheme.spaceSm),
@@ -46,7 +51,10 @@ class CustomerCardWidget extends StatelessWidget {
                           Expanded(
                             child: Text(
                               customer.name,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -58,10 +66,16 @@ class CustomerCardWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Directionality(
-                            textDirection: Directionality.of(context) == TextDirection.rtl ? TextDirection.ltr : TextDirection.rtl,
+                            textDirection:
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? TextDirection.ltr
+                                    : TextDirection.rtl,
                             child: Text(
                               customer.phone,
-                              style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 11,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -69,21 +83,28 @@ class CustomerCardWidget extends StatelessWidget {
                           Row(
                             children: [
                               InkWell(
-                                onTap: () => LauncherHelper.makePhoneCall(customer.phone),
+                                onTap: () => LauncherHelper.makePhoneCall(
+                                  customer.phone,
+                                ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(4.0),
                                   child: Icon(
-                                    Icons.phone, size: 18, color: Colors.grey.shade700,
+                                    Icons.phone,
+                                    size: 18,
+                                    color: Colors.grey.shade700,
                                   ),
                                 ),
                               ),
                               const SizedBox(width: 8),
                               InkWell(
-                                onTap: () => LauncherHelper.openWhatsApp(customer.phone),
+                                onTap: () =>
+                                    LauncherHelper.openWhatsApp(customer.phone),
                                 child: const Padding(
                                   padding: EdgeInsets.all(4.0),
                                   child: Icon(
-                                    Icons.chat, size: 18, color: AppTheme.successForest,
+                                    Icons.chat,
+                                    size: 18,
+                                    color: AppTheme.successForest,
                                   ),
                                 ),
                               ),
@@ -106,8 +127,11 @@ class CustomerCardWidget extends StatelessWidget {
                                     buttonColor: AppTheme.errorCrimson,
                                     onConfirm: () {
                                       Get.back();
-                                      if (Get.isRegistered<CustomersController>()) {
-                                        Get.find<CustomersController>().deleteCustomer(customer.id);
+                                      if (Get.isRegistered<
+                                        CustomersController
+                                      >()) {
+                                        Get.find<CustomersController>()
+                                            .deleteCustomer(customer.id);
                                       }
                                     },
                                   );
@@ -115,7 +139,9 @@ class CustomerCardWidget extends StatelessWidget {
                                 child: const Padding(
                                   padding: EdgeInsets.all(4.0),
                                   child: Icon(
-                                    Icons.delete, size: 18, color: Colors.redAccent,
+                                    Icons.delete,
+                                    size: 18,
+                                    color: Colors.redAccent,
                                   ),
                                 ),
                               ),
@@ -135,40 +161,66 @@ class CustomerCardWidget extends StatelessWidget {
                 color: theme.colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  const Text(
+                    'إجمالي المشتريات:',
+                    style: TextStyle(color: Colors.grey, fontSize: 10),
+                  ),
+                  const SizedBox(height: 2),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('إجمالي المشتريات:', style: TextStyle(color: Colors.grey, fontSize: 10)),
-                      const SizedBox(height: 2),
-                      Text('${customer.totalPurchases.toStringAsFixed(2)} $currencySymbol', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                      Text(
+                        '${customer.totalPurchases.toStringAsFixed(2)} $currencySymbol',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Get.snackbar(
+                            'كشف حساب',
+                            'جاري إنشاء وتصدير كشف حساب العميل',
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(4),
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 4,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.receipt_long,
+                                size: 14,
+                                color: AppTheme.primaryNavy,
+                              ),
+                              SizedBox(width: 4),
+                              Text(
+                                'كشف حساب',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.primaryNavy,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppTheme.primaryNavy,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ],
               ),
             ),
             const SizedBox(height: AppTheme.spaceSm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Get.snackbar('كشف حساب', 'جاري إنشاء وتصدير كشف حساب العميل');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primaryNavy,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  icon: const Icon(Icons.receipt_long, size: 14),
-                  label: const Text('كشف حساب', style: TextStyle(fontSize: 11)),
-                ),
-              ],
-            ),
           ],
         ),
       ),

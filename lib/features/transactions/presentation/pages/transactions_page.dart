@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_bottom_nav_bar.dart';
+import '../../../../core/widgets/financial_row_tile.dart';
 import '../controllers/transactions_controller.dart';
-import '../widgets/transaction_card_widget.dart';
 
 class TransactionsPage extends GetView<TransactionsController> {
   const TransactionsPage({super.key});
@@ -81,7 +80,7 @@ class TransactionsPage extends GetView<TransactionsController> {
                 ),
               ),
 
-              // Transactions List grouped by date
+              // Transactions List grouped by date using FinancialRowTile Custom Widget
               Expanded(
                 child: items.isEmpty
                     ? const Center(child: Text('لا توجد عمليات'))
@@ -102,17 +101,35 @@ class TransactionsPage extends GetView<TransactionsController> {
                               if (showDateHeader) ...[
                                 if (index > 0)
                                   const SizedBox(height: AppTheme.spaceMd),
-                                Text(
-                                  item.dateStr,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
-                                    color: AppTheme.primaryNavy,
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppTheme.spaceSm,
+                                    top: AppTheme.spaceXs,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 4,
+                                        height: 16,
+                                        decoration: BoxDecoration(
+                                          color: AppTheme.secondaryTeal,
+                                          borderRadius: BorderRadius.circular(2),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        item.dateStr,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                          color: AppTheme.primaryNavy,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                const SizedBox(height: AppTheme.spaceSm),
                               ],
-                              TransactionCardWidget(
+                              FinancialRowTile(
                                 item: item,
                                 currencySymbol: currSym,
                               ),

@@ -8,6 +8,9 @@ import '../../../transactions/presentation/pages/transactions_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../widgets/accounting_ledger_tile.dart';
 import '../widgets/journal_entry_row.dart';
+import '../widgets/linked_customers_horizontal_list.dart';
+import '../widgets/revenue_comparison_chart_widget.dart';
+import 'assets_ledger_page.dart';
 import 'purchases_ledger_page.dart';
 import 'sales_ledger_page.dart';
 
@@ -60,147 +63,15 @@ class BusinessEntityDetailPage extends StatelessWidget {
           children: [
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Total Available Liquidity Hero Card (Navy)
-            Container(
-              decoration: BoxDecoration(
-                color: AppTheme.primaryNavy,
-                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-              ),
-              padding: const EdgeInsets.all(AppTheme.spaceMd),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'إجمالي السيولة المتاحة للشركة',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(height: AppTheme.spaceXs),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text(
-                        entity.bankLiquidity.toStringAsFixed(0),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'Inter',
-                        ),
-                      ),
-                      const SizedBox(width: AppTheme.spaceSm),
-                      Text(
-                        currencySymbol,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppTheme.spaceMd),
-                  // Two Accounts breakdown subcards
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.all(AppTheme.spaceSm),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(
-                              AppTheme.radiusMd,
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.account_balance,
-                                    color: Colors.white70,
-                                    size: 14,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Expanded(
-                                    child: Text(
-                                      entity.bankName,
-                                      style: const TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 11,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                '${(entity.bankLiquidity * 0.85).toStringAsFixed(0)} $currencySymbol',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AppTheme.spaceSm),
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.all(AppTheme.spaceSm),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(
-                              AppTheme.radiusMd,
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Row(
-                                children: [
-                                  Icon(
-                                    Icons.wallet,
-                                    color: Colors.white70,
-                                    size: 14,
-                                  ),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    'صندوق المصروفات النثرية',
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                '${(entity.bankLiquidity * 0.15).toStringAsFixed(0)} $currencySymbol',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppTheme.spaceMd),
-                ],
-              ),
+            // Interactive Revenue Comparison Chart Widget built dynamically from company entity details
+            RevenueComparisonChartWidget(
+              baseRevenue: entity.monthlyRevenue,
+              currencySymbol: currencySymbol,
             ),
+            const SizedBox(height: AppTheme.spaceLg),
+
+            // Linked Customers / Contacts Horizontal Story-Style Row Custom Widget
+            const LinkedCustomersHorizontalList(),
             const SizedBox(height: AppTheme.spaceLg),
 
             Card(
@@ -254,6 +125,9 @@ class BusinessEntityDetailPage extends StatelessWidget {
                       icon: Icons.inventory_2_outlined,
                       title: 'سجل الأصول والمخزون والمعدات',
                       isRed: false,
+                      onTap: () {
+                        Get.to(() => AssetsLedgerPage(entity: entity));
+                      },
                     ),
                     const Divider(height: 20),
                     AccountingLedgerTile(

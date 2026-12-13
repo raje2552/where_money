@@ -18,6 +18,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
   final _balanceController = TextEditingController();
+  String _selectedContactType = 'customer'; // 'customer', 'supplier', or 'importer'
 
   @override
   void dispose() {
@@ -40,9 +41,10 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         name: name,
         phone: phone,
-        email: email.isEmpty ? 'customer@example.com' : email,
+        email: email.isEmpty ? 'contact@example.com' : email,
         totalPurchases: 0.0,
         avatarInitials: initials,
+        contactType: _selectedContactType,
       );
 
       if (Get.isRegistered<CustomersController>()) {
@@ -52,8 +54,8 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
 
       Get.back();
       Get.snackbar(
-        'تم تسجيل العميل',
-        'تمت إضافة العميل "$name" بنجاح',
+        'تم تسجيل جهة الاتصال',
+        'تمت إضافة "$name" بنجاح',
         backgroundColor: AppTheme.successForest.withValues(alpha: 0.15),
         colorText: AppTheme.successForest,
       );
@@ -69,7 +71,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('تسجيل عميل جديد', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          title: const Text('تسجيل جهة اتصال جديدة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           leading: IconButton(
             icon: const Icon(Icons.close),
             onPressed: () => Get.back(),
@@ -80,7 +82,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
           child: ListView(
             padding: const EdgeInsets.all(AppTheme.spaceMd),
             children: [
-              // Customer Avatar Header Card
+              // Contact Avatar Header Card
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(AppTheme.spaceMd),
@@ -96,11 +98,41 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('بطاقة بيانات العميل', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            const Text('بطاقة بيانات جهة الاتصال', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                             const SizedBox(height: 2),
-                            Text('أدخل بيانات العميل بدقة لتسهيل التواصل والتنفيذ', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                            Text('اختر تصنيف الجهة (عميل، مورد، مستورد) وأدخل البيانات', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                           ],
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppTheme.spaceLg),
+
+              // Contact Type Selector Card
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppTheme.spaceMd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('تصنيف جهة الاتصال *', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.grey.shade800)),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _buildContactTypeOption('customer', 'عميل مبيعات', Icons.person_outline, AppTheme.secondaryTeal),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _buildContactTypeOption('supplier', 'مورد توريد', Icons.local_shipping_outlined, Colors.indigo),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _buildContactTypeOption('importer', 'مستورد / مصدّر', Icons.public, Colors.amber.shade800),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -115,18 +147,18 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('اسم العميل الكامل *', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.grey.shade800)),
+                      Text('الاسم الكامل / اسم الجهة *', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.grey.shade800)),
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _nameController,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'يرجى إدخال اسم العميل الكامل';
+                            return 'يرجى إدخال الاسم الكامل';
                           }
                           return null;
                         },
                         decoration: InputDecoration(
-                          hintText: 'مثال: فهد الشمري',
+                          hintText: 'مثال: شركة سابك / فهد الشمري',
                           hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade500),
                           prefixIcon: const Icon(Icons.person_outline, color: AppTheme.primaryNavy),
                           filled: true,
@@ -154,7 +186,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                         keyboardType: TextInputType.phone,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'يرجى إدخال رقم جوال العميل';
+                            return 'يرجى إدخال رقم الجوال';
                           }
                           return null;
                         },
@@ -175,7 +207,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          hintText: 'مثال: client@example.com',
+                          hintText: 'مثال: contact@example.com',
                           hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade500),
                           prefixIcon: const Icon(Icons.email_outlined, color: AppTheme.primaryNavy),
                           filled: true,
@@ -199,11 +231,41 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
                 ),
                 icon: const Icon(Icons.check_circle_outline),
-                label: const Text('حفظ وتأكيد العميل', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                label: const Text('حفظ وتأكيد جهة الاتصال', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
               ),
               const SizedBox(height: 20),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContactTypeOption(String typeKey, String label, IconData icon, Color color) {
+    final isSelected = _selectedContactType == typeKey;
+    return GestureDetector(
+      onTap: () => setState(() => _selectedContactType = typeKey),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+        decoration: BoxDecoration(
+          color: isSelected ? color.withValues(alpha: 0.15) : Theme.of(context).colorScheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+          border: Border.all(color: isSelected ? color : Colors.transparent, width: 1.5),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: 20, color: isSelected ? color : Colors.grey),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                color: isSelected ? color : Colors.black87,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       ),
     );

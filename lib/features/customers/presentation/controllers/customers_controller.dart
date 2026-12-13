@@ -18,7 +18,7 @@ class CustomersController extends GetxController {
   var filteredCustomers = <Customer>[].obs;
   
   var searchQuery = ''.obs;
-  var selectedFilterTab = 0.obs;
+  var selectedFilterTab = 0.obs; // 0: الكل, 1: العملاء, 2: الموردين, 3: المستوردين
 
   @override
   void onInit() {
@@ -52,6 +52,15 @@ class CustomersController extends GetxController {
   void filterCustomers() {
     var list = customers.toList();
 
+    // Filter by contactType tab
+    if (selectedFilterTab.value == 1) {
+      list = list.where((c) => c.contactType == 'customer').toList();
+    } else if (selectedFilterTab.value == 2) {
+      list = list.where((c) => c.contactType == 'supplier').toList();
+    } else if (selectedFilterTab.value == 3) {
+      list = list.where((c) => c.contactType == 'importer').toList();
+    }
+
     // Search query filter
     if (searchQuery.value.trim().isNotEmpty) {
       final q = searchQuery.value.trim().toLowerCase();
@@ -70,7 +79,7 @@ class CustomersController extends GetxController {
     result.fold(
       (failure) => Get.snackbar('خطأ', failure.message),
       (_) {
-        // Saved successfully
+        loadCustomers();
       },
     );
   }
@@ -78,6 +87,6 @@ class CustomersController extends GetxController {
   void deleteCustomer(String customerId) {
     customers.removeWhere((c) => c.id == customerId);
     filterCustomers();
-    Get.snackbar('حذف عميل', 'تمت عملية الحذف بنجاح');
+    Get.snackbar('حذف جهة اتصال', 'تمت عملية الحذف بنجاح');
   }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/app_primary_button.dart';
+import '../../../../core/widgets/app_secondary_button.dart';
 import '../../../customers/presentation/pages/add_customer_page.dart';
 import '../../domain/entities/transaction_item.dart';
 import '../controllers/transactions_controller.dart';
@@ -445,7 +447,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // VAT & ZATCA Tax Calculation Card
+            // VAT Tax Calculation Card
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(AppTheme.spaceMd),
@@ -648,30 +650,21 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             ),
             const SizedBox(height: AppTheme.spaceLg),
 
-            // Submit Buttons
-            ElevatedButton.icon(
+            // Submit Buttons using Core AppPrimaryButton & AppSecondaryButton
+            AppPrimaryButton(
+              label: 'حفظ وتأكيد العملية (${_amount.toStringAsFixed(2)} ر.س)',
+              icon: Icons.check_circle_outline,
+              height: 50,
               onPressed: _submitTransaction,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryNavy,
-                foregroundColor: Colors.white,
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
-              ),
-              icon: const Icon(Icons.check_circle_outline),
-              label: Text('حفظ وتأكيد العملية (${_amount.toStringAsFixed(2)} ر.س)', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
             ),
             const SizedBox(height: AppTheme.spaceSm),
-            OutlinedButton.icon(
+            AppSecondaryButton(
+              label: 'حفظ كمسودة وطباعة سند القبض',
+              icon: Icons.print,
               onPressed: () {
                 Get.back();
                 Get.snackbar('مسودة', 'تم حفظ المعاملة كمسودة للطباعة لاحقاً');
               },
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(46),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
-              ),
-              icon: const Icon(Icons.print, size: 16),
-              label: const Text('حفظ كمسودة وطباعة سند القبض'),
             ),
             const SizedBox(height: 20),
           ],

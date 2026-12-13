@@ -30,7 +30,7 @@ class TransactionItem extends Equatable {
     required this.title,
     required this.subtitle,
     required this.amount,
-    required this.dateStr,
+    this.dateStr = 'اليوم — 25 فبراير 2025',
     required this.timeStr,
     required this.category,
     required this.badgeText,

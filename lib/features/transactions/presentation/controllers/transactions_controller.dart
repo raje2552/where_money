@@ -45,7 +45,6 @@ class TransactionsController extends GetxController {
               title: item.title,
               subtitle: item.subtitle,
               amount: CurrencyConverter.convert(item.amount, 'SAR', currency),
-              dateStr: item.dateStr,
               timeStr: item.timeStr,
               category: item.category,
               badgeText: item.badgeText,
