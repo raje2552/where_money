@@ -108,15 +108,6 @@ class TransactionsPage extends GetView<TransactionsController> {
                                   ),
                                   child: Row(
                                     children: [
-                                      Container(
-                                        width: 4,
-                                        height: 16,
-                                        decoration: BoxDecoration(
-                                          color: AppTheme.secondaryTeal,
-                                          borderRadius: BorderRadius.circular(2),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
                                       Text(
                                         item.dateStr,
                                         style: const TextStyle(

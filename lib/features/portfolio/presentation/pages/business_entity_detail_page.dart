@@ -7,6 +7,7 @@ import '../../../transactions/presentation/bindings/transactions_binding.dart';
 import '../../../transactions/presentation/pages/transactions_page.dart';
 import '../../domain/entities/business_entity.dart';
 import '../widgets/accounting_ledger_tile.dart';
+import '../widgets/income_expenses_cards_widget.dart';
 import '../widgets/journal_entry_row.dart';
 import '../widgets/linked_customers_horizontal_list.dart';
 import '../widgets/revenue_comparison_chart_widget.dart';
@@ -61,14 +62,25 @@ class BusinessEntityDetailPage extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.all(AppTheme.spaceMd),
           children: [
-            const SizedBox(height: AppTheme.spaceLg),
+            const SizedBox(height: AppTheme.spaceSm),
 
-            // Interactive Revenue Comparison Chart Widget built dynamically from company entity details
+            // Interactive Revenue Comparison Chart Widget
             RevenueComparisonChartWidget(
               baseRevenue: entity.monthlyRevenue,
               currencySymbol: currencySymbol,
             ),
             const SizedBox(height: AppTheme.spaceLg),
+
+
+            // Total Income & Total Expenses Side-by-Side Summary Cards (Matching user photo)
+            IncomeExpensesCardsWidget(
+              totalIncome: entity.monthlyRevenue,
+              totalExpenses: entity.monthlyRevenue - entity.netProfit,
+              currencySymbol: currencySymbol,
+            ),
+            const SizedBox(height: AppTheme.spaceLg),
+
+
 
             // Linked Customers / Contacts Horizontal Story-Style Row Custom Widget
             const LinkedCustomersHorizontalList(),
